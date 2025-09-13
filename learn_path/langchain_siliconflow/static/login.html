@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>登录 - AI导师</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-container { padding: 40px; text-align: center; }
+        .form-container h2 { margin-bottom: 20px; }
+        /* 样式可以保持不变 */
+        .form-container input { width: 80%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; }
+        .form-container button { width: 84%; padding: 10px; }
+        #form-toggle { color: #5c67f2; cursor: pointer; margin-top: 15px; display: inline-block; }
+        #error-message { color: red; margin-top: 10px; min-height: 20px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <form id="login-form">
+            <h2>登录 AI 导师</h2>
+            <input type="text" id="login-username" placeholder="用户名" required>
+            <input type="password" id="login-password" placeholder="密码" required>
+            <button type="submit" id="login-btn">登录</button>
+        </form>
+
+        <form id="register-form" style="display: none;">
+            <h2>注册新账号</h2>
+            <input type="text" id="register-username" placeholder="设置用户名" required>
+            <input type="password" id="register-password" placeholder="设置密码" required>
+            <button type="submit" id="register-btn">注册</button>
+        </form>
+
+        <p id="error-message"></p>
+        <a id="form-toggle">还没有账号？点此注册</a>
+    </div>
+    <script src="login.js"></script>
+</body>
+</html>

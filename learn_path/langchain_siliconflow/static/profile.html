@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习者画像</title>
+    <link rel="stylesheet" href="style.css"> <style>
+        body { background-color: #f4f7fc; }
+        .profile-container { max-width: 1200px; margin: 30px auto; padding: 20px; }
+        .profile-header { text-align: center; margin-bottom: 40px; }
+        .profile-header h1 { font-size: 2.5rem; color: #333; }
+        .profile-header p { font-size: 1.2rem; color: #666; }
+        .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .profile-card { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.05); }
+        .profile-card h3 { margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px; }
+        .stat-item, .knowledge-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 1rem; }
+        .stat-item span:first-child, .knowledge-item span:first-child { font-weight: 500; color: #555; }
+        .stat-item span:last-child, .knowledge-item span:last-child { font-weight: bold; color: #007bff; }
+        .knowledge-item.strength span:last-child { color: #28a745; }
+        .knowledge-item.weakness span:last-child { color: #dc3545; }
+        #masteryChart { max-height: 450px; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <h1 id="username-display">... 的学习者画像</h1>
+            <p><a href="/index.html" style="text-decoration: none;">返回聊天</a></p>
+        </div>
+
+        <div class="profile-grid">
+            <div class="profile-card">
+                <h3>整体统计</h3>
+                <div id="stats-container">
+                    <p>正在加载数据...</p>
+                </div>
+            </div>
+
+            <div class="profile-card">
+                <h3>强项知识点</h3>
+                <div id="strengths-list"></div>
+            </div>
+
+            <div class="profile-card">
+                <h3>待提高知识点</h3>
+                <div id="weaknesses-list"></div>
+            </div>
+        </div>
+
+        <div class="profile-card" style="margin-top: 30px;">
+            <h3>知识点掌握度概览</h3>
+            <canvas id="masteryChart"></canvas>
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+</html>

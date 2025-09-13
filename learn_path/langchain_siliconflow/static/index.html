@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 学习导师</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>通信原理 AI 导师</h2>
+            <a href="/profile.html" target="_blank" class="header-link">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            <span>学习者画像</span>
+        </a>
+
+        <a href="/knowledge_graph.html" target="_blank" class="header-link" style="margin-left: 10px;">
+             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20v-6m0-4V4m0 4h10m-10 0H4m6 6h10m-10 0H4m6-12h10M4 4h6"/></svg>
+            <span>查看知识图谱</span>
+        </a>
+        </div>
+        <div class="chat-box" id="chat-box">
+            </div>
+        <div class="message bot-message typing-indicator" id="typing-indicator">
+            <p>
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+            </p>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="输入您的消息...">
+            <button id="send-btn">发送</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

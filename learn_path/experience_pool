@@ -1,0 +1,29 @@
+Algorithm ExperienceReplyPoolFilling(Expand, β, T, thre):
+    Require: 
+        Expand: 最大扩展次数
+        β: 当前轮次生成的经验池
+        T: 目标概念集合
+        thre: 掌握水平阈值
+    Ensure: B: 扩展后的经验回放缓冲池
+
+    Initialize:
+        B = 0
+        count = 0  
+
+    for t = 1 to |T| - 1 do  
+
+        re^T_t = CalculateReward(sp_t, a^c_t, T)
+        B.add( (sp_t || T, a^c_t, re^T_t, sp_{t+1} || T) )
+
+        if MasteryLevel(sp_{t+1}, T) > thre and count < Expand then
+            T' = a^c_t
+            
+            for i = 1 to t do  
+                re^{T'}_i = CalculateReward(sp_i, a^c_i, T')
+                B.add( (sp_i || T', a^c_i, re^{T'}_i, sp_{i+1} || T') )
+                count = count + 1
+            end for
+        end if
+    end for
+
+    return B

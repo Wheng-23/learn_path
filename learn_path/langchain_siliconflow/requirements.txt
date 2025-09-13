@@ -1,0 +1,18 @@
+# requirements.txt
+langchain
+langchain-core
+langchain-community
+langchain-openai
+python-dotenv
+sentence-transformers
+torch
+scikit-learn
+charset-normalizer
+faiss-cpu
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
+passlib[bcrypt]
+python-jose[cryptography]
+python-multipart

@@ -1,0 +1,30 @@
+Algorithm 2: Optimized Knowledge Graph Navigation Algorithm
+Input:  
+    KG: 知识图谱（邻接表表示，包含节点和边关系）  
+    L: 概念掌握水平字典（key=concept, value=master_level）  
+    thld: 掌握阈值  
+    T: 目标概念集合  
+    c_t: 当前学习者正在学习的概念  
+    k: 最大跳数（默认k=2）  
+    reachable_cache: 预处理的目标可达性缓存（可选）  
+
+Output:  
+    Z_c: 候选概念集  
+
+1. Initialize Z_c as empty set  
+2. Precompute Reachability (if reachable_cache is not provided):  
+    for each concept c in KG:  
+        reachable_cache[c] = BFS(KG, c, T)  # 预处理每个节点到目标T的可达性  
+3. if L[c_t] > thld:  
+    # 当前概念已掌握，推荐后继概念  
+    Z_c = BFS_k_hops(KG, c_t, k)  # 获取c_t的k跳内后继概念  
+    Z_c = {c ∈ Z_c | reachable_cache[c]}  # 仅保留可到达目标的节点  
+4. else:  
+    # 当前概念未掌握，推荐前驱概念和关联邻居  
+    P_c = BFS_k_hops(KG, c_t, k, direction="backward")  # 获取c_t的k跳内前驱概念  
+    for c_i in P_c:  
+        Z_c.add(c_i)  
+        Z_c.update(BFS_k_hops(KG, c_i, k-1))  # 扩展前驱的邻居（最多k-1跳）  
+5. Filter Z_c:  
+    Z_c = {c ∈ Z_c | L[c] <= thld}  # 移除已掌握概念  
+6. return Z_c  
